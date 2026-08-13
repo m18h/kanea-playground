@@ -109,6 +109,12 @@ through the app's `/api/fn-proxy` (which needs `FUNCTION_URL` set on the app).
 
 ## Deploying to kanea
 
+CI (`.github/workflows/build.yml`) builds and tests on every push, then builds
+and publishes both images to GHCR (public):
+
+- `ghcr.io/m18h/kanea-playground:main` — the Node app
+- `ghcr.io/m18h/kanea-playground-fn:main` — the wasm FaaS function (scratch + `/app.wasm`)
+
 The multi-stage Dockerfiles are deliberately real build workloads (npm + wasm
 tooling running inside BuildKit) — a kanea GitOps pipeline pointed at this repo
 exercises the build stage end to end. An example spec lives in

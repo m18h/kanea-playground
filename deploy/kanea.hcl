@@ -6,14 +6,16 @@
 # against your kanea version before applying.
 
 variables {
-  registry = "registry.example.com/kanea"
+  # CI publishes both images to GHCR (public, pullable without credentials).
+  # Point registry/image at your own build if you fork the pipeline.
+  registry = "ghcr.io/m18h"
   domain   = "playground.example.com"
   replicas = 2
 }
 
 service "playground" {
   project = "playground"
-  image   = "${registry}/playground:latest"
+  image   = "${registry}/kanea-playground:main"
   count   = replicas
 
   network {
@@ -32,7 +34,7 @@ service "playground" {
 # served from the edge's functions port at /playground/playground-fn/.
 function "playground-fn" {
   project = "playground"
-  module  = "${registry}/playground-fn:latest"
+  module  = "${registry}/kanea-playground-fn:main"
 
   trigger "http" {}
 

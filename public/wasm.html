@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wasm fn · kanea playground</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="wasm">
+<header>
+  <div class="brand">kanea<span>·playground</span></div>
+  <nav>
+    <a href="/">dashboard</a>
+    <a href="/echo">echo</a>
+    <a href="/latency">io latency</a>
+    <a href="/stream">streaming</a>
+    <a href="/wasm" class="active">wasm fn</a>
+  </nav>
+</header>
+<main>
+  <section class="card">
+    <h2>in-app wasm <span class="sub">functions compiled to wasm and called inside the node process</span></h2>
+    <div class="row">
+      <select id="fn-name">
+        <option value="fib">fib(n) — i64 result</option>
+        <option value="busy">busy(iters) — cpu burn</option>
+        <option value="hash">hash(data) — fnv1a over body</option>
+      </select>
+      <label>input <input type="text" id="fn-input" value="30" style="width:200px"></label>
+      <button id="fn-run">call</button>
+      <label>burst <input type="number" id="fn-burst" value="20" min="1" max="1000" style="width:80px"></label>
+      <button id="fn-burst-run">burst</button>
+    </div>
+    <pre class="output" id="fn-out">// result appears here</pre>
+  </section>
+
+  <section class="card">
+    <h2>kanea function (wasi-http) <span class="sub">the standalone wasm module deployed as a kanea function</span></h2>
+    <div class="row">
+      <label>path
+        <select id="kfn-path">
+          <option value="/">/ (hello + request dump)</option>
+          <option value="/healthz">/healthz</option>
+          <option value="/fib?n=30">/fib?n=30</option>
+          <option value="/hog?mb=4">/hog?mb=4 (memory pressure)</option>
+        </select>
+      </label>
+      <button id="kfn-run">invoke via /api/fn-proxy</button>
+    </div>
+    <p class="muted" id="kfn-note">
+      Calls the function URL configured with the FUNCTION_URL env var, server-side, so no CORS setup is needed.
+    </p>
+    <pre class="output" id="kfn-out">// result appears here</pre>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

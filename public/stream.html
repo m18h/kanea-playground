@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>streaming · kanea playground</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="stream">
+<header>
+  <div class="brand">kanea<span>·playground</span></div>
+  <nav>
+    <a href="/">dashboard</a>
+    <a href="/echo">echo</a>
+    <a href="/latency">io latency</a>
+    <a href="/stream" class="active">streaming</a>
+    <a href="/wasm">wasm fn</a>
+  </nav>
+</header>
+<main>
+  <section class="card">
+    <h2>chunked streaming <span class="sub">/api/stream writes chunks with a delay between them</span></h2>
+    <div class="row">
+      <label>chunks <input type="number" id="st-chunks" value="20" min="1" max="1000"></label>
+      <label>chunk bytes <input type="number" id="st-size" value="1024" min="1" max="65536"></label>
+      <label>delay ms <input type="number" id="st-delay" value="100" min="0" max="5000"></label>
+      <button id="st-run">start stream</button>
+    </div>
+    <div class="progress"><div id="st-bar"></div></div>
+    <div class="kv" id="st-stats"></div>
+    <p class="muted">
+      Verifies kanea's datapath passes chunked/streamed responses through without buffering
+      the whole body first — the progress bar should advance steadily, not jump at the end.
+    </p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

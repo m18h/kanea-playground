@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kanea playground</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="dashboard">
+<header>
+  <div class="brand">kanea<span>·playground</span></div>
+  <nav>
+    <a href="/" class="active">dashboard</a>
+    <a href="/echo">echo</a>
+    <a href="/latency">io latency</a>
+    <a href="/stream">streaming</a>
+    <a href="/wasm">wasm fn</a>
+  </nav>
+</header>
+<main>
+  <section class="card hero">
+    <div class="label">serving from</div>
+    <h1 id="hostname">…</h1>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <section class="grid" id="info-grid"></section>
+
+  <section class="card" style="margin-top:14px">
+    <h2>live traffic <span class="sub">polls /api/stats every second</span></h2>
+    <div class="grid" id="traffic"></div>
+  </section>
+
+  <section class="card">
+    <h2>endpoints</h2>
+    <table>
+      <thead><tr><th>method</th><th>path</th><th>what it exercises</th><th></th></tr></thead>
+      <tbody id="endpoint-rows"></tbody>
+    </table>
+  </section>
+</main>
+<footer>kanea-playground · node <span id="nodever"></span></footer>
+<script src="/app.js"></script>
+</body>
+</html>

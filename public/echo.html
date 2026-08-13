@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>echo · kanea playground</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="echo">
+<header>
+  <div class="brand">kanea<span>·playground</span></div>
+  <nav>
+    <a href="/">dashboard</a>
+    <a href="/echo" class="active">echo</a>
+    <a href="/latency">io latency</a>
+    <a href="/stream">streaming</a>
+    <a href="/wasm">wasm fn</a>
+  </nav>
+</header>
+<main>
+  <section class="card">
+    <h2>request echo <span class="sub">shows exactly what the server received — headers, client address, body</span></h2>
+    <div class="row">
+      <select id="echo-method">
+        <option>GET</option>
+        <option>POST</option>
+      </select>
+      <label>query <input type="text" id="echo-query" value="probe=1&amp;replica=?" style="width:220px"></label>
+      <button id="echo-send">send</button>
+    </div>
+    <div class="row">
+      <label style="width:100%">POST body
+        <textarea id="echo-body" rows="3" placeholder="sent verbatim when method=POST">hello from the echo page</textarea>
+      </label>
+    </div>
+    <pre class="output" id="echo-out">// response appears here</pre>
+  </section>
+
+  <section class="card">
+    <h2>why this matters <span class="sub">for kanea testing</span></h2>
+    <p class="muted mt0">
+      The <code>headers</code> block shows what kanea's eBPF datapath forwards: look for
+      <code>x-forwarded-for</code>, <code>x-forwarded-proto</code> and hop headers to verify proxying.
+      <code>remoteAddress</code> is the peer the server sees (the datapath, not your client).
+      Send traffic through the service domain and compare with a direct hit.
+    </p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

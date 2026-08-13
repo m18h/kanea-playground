@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>io latency · kanea playground</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="latency">
+<header>
+  <div class="brand">kanea<span>·playground</span></div>
+  <nav>
+    <a href="/">dashboard</a>
+    <a href="/echo">echo</a>
+    <a href="/latency" class="active">io latency</a>
+    <a href="/stream">streaming</a>
+    <a href="/wasm">wasm fn</a>
+  </nav>
+</header>
+<main>
+  <section class="card">
+    <h2>async io <span class="sub">/api/io holds the request open for N ms without blocking the event loop</span></h2>
+    <div class="row">
+      <label>wait ms <input type="number" id="io-ms" value="200" min="0" max="60000"></label>
+      <label>concurrency <input type="number" id="io-conc" value="10" min="1" max="500"></label>
+      <button id="io-run">fire</button>
+    </div>
+    <p class="muted">
+      Fires <em>concurrency</em> parallel requests that each wait <em>wait ms</em> server-side.
+      If the runtime handles concurrency, total wall time stays close to the wait time,
+      not <code>wait × concurrency</code>.
+    </p>
+    <pre class="output" id="io-out">// results appear here</pre>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

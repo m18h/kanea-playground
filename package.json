@@ -1,0 +1,21 @@
+{
+  "name": "kanea-playground",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Load-testing playground for kanea: Node web app, JS-authored wasm FaaS function, and k6 scripts",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node wasm/build-fn.mjs && node wasm/wasi-http/build.mjs",
+    "build:fn": "node wasm/build-fn.mjs",
+    "build:http-fn": "node wasm/wasi-http/build.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@bytecodealliance/componentize-js": "^0.22.0",
+    "wabt": "^1.0.39"
+  }
+}

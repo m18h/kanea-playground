@@ -1,0 +1,10 @@
+.git
+node_modules
+pkg
+.deps
+k6
+test
+deploy
+Makefile
+*.md
+.DS_Store

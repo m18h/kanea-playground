@@ -15,7 +15,7 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@bytecodealliance/componentize-js": "^0.22.0",
+    "@bytecodealliance/componentize-js": "^0.25.0",
     "wabt": "^1.0.39"
   }
 }
